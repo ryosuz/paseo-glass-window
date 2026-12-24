@@ -6,6 +6,11 @@ wallpaper of your choice.
 Only the wallpaper's colors show through, at one lightness, so text stays readable in light and dark themes. Menus,
 dialogs, diffs, and the terminal stay solid. Sidebar rows and tabs get translucent hover and selection colors to match.
 
+| | Light | Dark |
+|---|---|---|
+| Sidebar open | ![Light theme with the sidebar open](assets/light.png) | ![Dark theme with the sidebar open](assets/dark.png) |
+| Sidebar closed | ![Light theme with the sidebar closed](assets/light-no-sidebar.png) | ![Dark theme with the sidebar closed](assets/dark-no-sidebar.png) |
+
 ## Install
 
 ```bash

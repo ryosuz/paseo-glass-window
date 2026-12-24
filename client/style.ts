@@ -60,6 +60,11 @@ ${paseo.TABS} + div stop {
 ${paseo.TABS}[aria-selected="true"] + div stop {
   stop-color: var(--colors-surface-sidebar-selected);
 }
+/* Most dark themes' own colors for them are lost on the glass. */
+${paseo.IN_DARK} :is(${paseo.TABS}, ${paseo.TABS} + div) {
+  --colors-surface-sidebar-hover: ${ink(11)};
+  --colors-surface-sidebar-selected: ${ink(15)};
+}
 `;
 
 /** Glass on the sidebar itself. */

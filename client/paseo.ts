@@ -37,6 +37,8 @@ export const COVERED_ROW_TIME = `${ROW}:has(${COVER}) ${id("sidebar-workspace-ti
 export const SCREEN = '#root div[style^="background-color: rgb(242, 242, 242)"]';
 /** The box in it that is in the page's color. */
 export const SCREEN_PAGE = `${SCREEN} > div > div[style^="background-color"]`;
+/** Before a selector: only in a dark theme, which the page's root names in its class ("dark", "darkZinc", "pluginDark"). */
+export const IN_DARK = ':root[class*="dark" i]';
 /** The tabs of the main and the right pane, and the button that adds one. */
 export const TABS = `#root button:is(${idFrom("workspace-tab-")}, ${id("workspace-new-tab-button")})`;
 
