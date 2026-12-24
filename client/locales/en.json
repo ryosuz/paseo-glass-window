@@ -1,0 +1,60 @@
+{
+  "title": "Appearance",
+  "unavailable": {
+    "label": "Not available on this device",
+    "hint": "Works in the desktop app and in the browser."
+  },
+  "strength": {
+    "soft": "Subtle",
+    "medium": "Medium",
+    "strong": "Strong"
+  },
+  "glass": {
+    "title": "Frosted glass",
+    "pictureFirst": "Choose a picture first."
+  },
+  "scope": {
+    "label": "Glass area",
+    "hint": "Menus, diffs, and the terminal stay solid.",
+    "window": "Whole window",
+    "sidebar": "Sidebar only"
+  },
+  "shape": {
+    "label": "Page layout",
+    "hint": "Inset panels sit on the same glass as the sidebar.",
+    "inset": "Inset panels",
+    "full": "Edge to edge"
+  },
+  "body": {
+    "label": "Page color strength"
+  },
+  "sidebar": {
+    "label": "Sidebar color strength"
+  },
+  "wallpaper": {
+    "title": "Wallpaper"
+  },
+  "choose": {
+    "label": "Your picture",
+    "hint": "Only a small, blurred copy is saved on this device.",
+    "action": "Choose...",
+    "busy": "Loading...",
+    "tooLarge": "This file is too large to convert (40 MB maximum). Try a JPEG or PNG.",
+    "unreadable": "Couldn't read this picture. Try a JPEG or PNG."
+  },
+  "current": {
+    "label": "Current wallpaper",
+    "none": "None. Nothing changes until you choose a picture.",
+    "chosen": "The picture you chose."
+  },
+  "remove": {
+    "label": "Remove picture",
+    "action": "Remove"
+  },
+  "reset": {
+    "title": "Reset",
+    "label": "Reset to defaults",
+    "hint": "Resets every setting on this page and removes your picture.",
+    "action": "Reset"
+  }
+}

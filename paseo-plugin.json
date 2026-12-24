@@ -1,0 +1,9 @@
+{
+  "id": "glass-window",
+  "name": "Glass window",
+  "description": "The whole window, or the sidebar alone, as frosted glass over a wallpaper of your choice",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.22.2"
+  }
+}
