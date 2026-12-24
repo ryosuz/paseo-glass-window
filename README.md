@@ -40,9 +40,8 @@ The settings are in English or Japanese, following the app's language, and are s
 
 ## Your picture
 
-Your picture is blurred on your device, and only a small, blurred copy is saved there. If the app can't read the file
-(HEIC, for example), it is sent to the machine the Paseo daemon runs on and converted with macOS's `sips`. The
-temporary files are deleted right away. HEIC conversion therefore needs a daemon running on a Mac.
+Your picture is blurred on your device, and only a small, blurred copy is saved there. The plugin sends nothing anywhere.
+JPEG and PNG always work; HEIC can't be read in the desktop app.
 
 ## Limitations
 
@@ -72,7 +71,6 @@ paseo plugin reload glass-window   # after a change
 | `client/settings.tsx` | The settings screen |
 | `client/picture.ts` | Choosing and blurring a picture |
 | `client/messages.ts`, `client/locales/` | The texts in English and Japanese |
-| `server/`, `shared/` | HEIC conversion |
 
 ## License
 

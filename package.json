@@ -1,7 +1,7 @@
 {
   "name": "glass-window",
   "private": true,
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "The whole window, or the sidebar alone, as frosted glass over a wallpaper of your choice",
   "license": "MIT",
   "author": "ryosuz",
@@ -14,10 +14,7 @@
     "OVERVIEW.md",
     "assets/",
     "index.client.tsx",
-    "index.server.ts",
-    "client/",
-    "server/",
-    "shared/"
+    "client/"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit"

@@ -19,9 +19,8 @@ The settings are in English or Japanese and are saved on each device.
 
 ## Your picture
 
-The picture is blurred on your device, and only a small, blurred copy is saved there. If the app can't read the file
-(HEIC, for example), it is sent to the machine the Paseo daemon runs on, converted with macOS's `sips`, and deleted there
-right away. HEIC pictures therefore need a daemon running on a Mac. The plugin sends nothing anywhere else.
+The picture is blurred on your device, and only a small, blurred copy is saved there. The plugin sends nothing anywhere.
+JPEG and PNG always work; HEIC can't be read in the desktop app.
 
 ## Limitations
 

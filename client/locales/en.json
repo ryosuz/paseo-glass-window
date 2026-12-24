@@ -39,7 +39,6 @@
     "hint": "Only a small, blurred copy is saved on this device.",
     "action": "Choose...",
     "busy": "Loading...",
-    "tooLarge": "This file is too large to convert (40 MB maximum). Try a JPEG or PNG.",
     "unreadable": "Couldn't read this picture. Try a JPEG or PNG."
   },
   "current": {

@@ -1,11 +1,10 @@
-import { useRpc, useTranslation, type PluginSurfaceProps } from "@getpaseo/plugin/client";
+import { useTranslation, type PluginSurfaceProps } from "@getpaseo/plugin/client";
 import { SettingsAction, SettingsCard, SettingsRow, SettingsSection, SettingsSelect } from "@getpaseo/plugin/client/ui";
 import { useState, useSyncExternalStore } from "react";
 import { Image, Platform } from "react-native";
-import { convertPicture } from "../shared/convert";
 import { changeLook, currentLook, FIRST, followLook, type Choice, type Look } from "./look";
 import { messages } from "./messages";
-import { loadPicture, pickPicture, TooLarge, type PickedFile } from "./picture";
+import { blurred, pickPicture, type PickedFile } from "./picture";
 
 /** A text's name in `messages`. */
 type Text = Parameters<typeof messages.message>[0];
@@ -50,7 +49,7 @@ function Unavailable() {
 function WebSettings() {
   const { t } = useTranslation(messages);
   const look = useLook();
-  const { busy, error, choose, clearError } = usePictureChooser();
+  const { busy, failed, choose, clearError } = usePictureChooser();
   const none = look.picture === "";
 
   return (
@@ -68,7 +67,7 @@ function WebSettings() {
           <SettingsAction
             label={t("choose.label")}
             hint={t("choose.hint")}
-            error={error && t(error)}
+            error={failed ? t("choose.unreadable") : undefined}
             actionLabel={busy ? t("choose.busy") : t("choose.action")}
             disabled={busy}
             onPress={choose}
@@ -123,23 +122,22 @@ function LookSelect({ of, hint }: { readonly of: Choice; readonly hint?: Text })
   );
 }
 
-/** Asks for a picture and puts it in the look; `error` is why the last one couldn't be. */
+/** Asks for a picture and puts it in the look; `failed` while the last one couldn't be read. */
 function usePictureChooser() {
-  const convert = useRpc(convertPicture);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<Text>();
-  const clearError = () => setError(undefined);
+  const [failed, setFailed] = useState(false);
+  const clearError = () => setFailed(false);
 
   const take = async (file: PickedFile) => {
     setBusy(true);
     clearError();
     try {
-      changeLook({ picture: await loadPicture(file, async (data) => (await convert({ data })).data) });
-    } catch (cause) {
-      setError(cause instanceof TooLarge ? "choose.tooLarge" : "choose.unreadable");
+      changeLook({ picture: await blurred(file) });
+    } catch {
+      setFailed(true);
     } finally {
       setBusy(false);
     }
   };
-  return { busy, error, clearError, choose: () => pickPicture((file) => void take(file)) };
+  return { busy, failed, clearError, choose: () => pickPicture((file) => void take(file)) };
 }
