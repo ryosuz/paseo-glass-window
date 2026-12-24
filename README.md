@@ -11,6 +11,10 @@ dialogs, diffs, and the terminal stay solid. Sidebar rows and tabs get transluce
 | Sidebar open | ![Light theme with the sidebar open](assets/light.png) | ![Dark theme with the sidebar open](assets/dark.png) |
 | Sidebar closed | ![Light theme with the sidebar closed](assets/light-no-sidebar.png) | ![Dark theme with the sidebar closed](assets/dark-no-sidebar.png) |
 
+With the glass area set to **Sidebar only**, the page stays solid:
+
+![Light theme with glass on the sidebar only](assets/light-sidebar-only.png)
+
 ## Install
 
 ```bash
@@ -29,6 +33,10 @@ Requires Paseo 0.22.2 or later. It works in the desktop app and in the browser, 
 | Page layout | Inset panels, Edge to edge |
 | Page color strength | Subtle, Medium, Strong |
 | Sidebar color strength | Subtle, Medium, Strong |
+
+| Light | Dark |
+|---|---|
+| ![The settings in the light theme](assets/settings-light.png) | ![The settings in the dark theme](assets/settings-dark.png) |
 
 The settings are in English or Japanese, following the app's language, and are saved on each device.
 
