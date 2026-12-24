@@ -4,7 +4,7 @@ A [Paseo](https://paseo.sh) plugin that shows the whole window, or the left side
 wallpaper of your choice.
 
 Only the wallpaper's colors show through, at one lightness, so text stays readable in light and dark themes. Menus,
-dialogs, diffs, and the terminal stay solid.
+dialogs, diffs, and the terminal stay solid. Sidebar rows and tabs get translucent hover and selection colors to match.
 
 ## Install
 

@@ -4,8 +4,8 @@ import * as paseo from "./paseo";
 
 // The stylesheet, a piece for each thing the look does; `cssOf` puts together those a look needs.
 
-/** The corners of the sidebar's rows, of tabs and small buttons, and of the panels. */
-const CORNER = { row: "4px", small: "3px", panel: "10px" };
+/** The corners of the panels. */
+const CORNER = "10px";
 /** Between the panels, and around them. The window's own buttons move with it: `PANEL_Y` in titlebar.ts. */
 const GAP = "7px";
 const BORDER = "1px";
@@ -46,15 +46,6 @@ ${paseo.COVERED_ROW_TIME} {
 ${paseo.SELECTED_ROW_TITLE} {
   color: var(--colors-foreground) !important;
   opacity: 1 !important;
-}
-
-/* Paseo rounds rows by 8px, tabs and small buttons by 6px. */
-${paseo.SIDEBAR} button {
-  border-radius: ${CORNER.row} !important;
-}
-${paseo.SMALL_BUTTONS},
-${paseo.TABS} {
-  border-radius: ${CORNER.small} !important;
 }
 
 /* The main pane's tabs in the colors of the right pane's, and what a long title fades into before the tab's close
@@ -112,7 +103,7 @@ const panels = (color: string) => `
 :is(${paseo.MAIN}, ${paseo.PANE}) {
   margin: ${GAP} ${GAP} ${GAP} 0 !important;
   border: ${BORDER} solid color-mix(in srgb, var(--colors-foreground) 14%, transparent) !important;
-  border-radius: ${CORNER.panel} !important;
+  border-radius: ${CORNER} !important;
   overflow: hidden !important;
   background-color: ${color} !important;
 }

@@ -21,13 +21,6 @@ export const TITLEBAR_MENU = `#root ${id("wide-shell")} ${WRAPPER} > div:has(> $
 export const LIST = `${SIDEBAR} ${id("sidebar-project-workspace-list-scroll")}`;
 /** Paseo's fade at the top of the list. */
 export const LIST_FADE = `${SIDEBAR} ${id("sidebar-top-scrim")}`;
-export const SMALL_BUTTONS = `${SIDEBAR} :is(${[
-  id("menu-button"),
-  id("sidebar-search"),
-  id("sidebar-global-new-workspace"),
-  `${id("sidebar-display-preferences-menu")} > div`,
-  `${idFrom("sidebar-project-new-worktree-")} > div`,
-].join(", ")})`;
 
 const ROW = `${SIDEBAR} ${idFrom("sidebar-workspace-row-")}`;
 const ROW_TITLE = idFrom("sidebar-workspace-title-");
