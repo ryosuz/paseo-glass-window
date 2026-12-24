@@ -1,7 +1,7 @@
 {
   "name": "glass-window",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "The whole window, or the sidebar alone, as frosted glass over a wallpaper of your choice",
   "license": "MIT",
   "author": "ryosuz",

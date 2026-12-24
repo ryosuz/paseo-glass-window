@@ -29,6 +29,13 @@ const CHOICES: { readonly [Key in Choice]: readonly Look[Key][] } = {
 const PICTURE = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 
 const KEY = "glass-window:look";
+/** Told on the page, as each connected host's copy of the plugin holds a look of its own. */
+const CHANGED = "glass-window:changed";
+declare const document: {
+  dispatchEvent(event: Event): boolean;
+  addEventListener(type: string, listener: () => void): void;
+  removeEventListener(type: string, listener: () => void): void;
+};
 declare const localStorage: { getItem(key: string): string | null; setItem(key: string, value: string): void };
 
 /** The look kept on this device; what is missing or unknown in it is as at first. */
@@ -59,12 +66,26 @@ const listeners = new Set<() => void>();
 export const currentLook = (): Look => look;
 
 export function changeLook(change: Partial<Look>): void {
+  if (Platform.OS === "web") {
+    // From what is kept, not from this copy's: another window may have changed it since, and its picture would be lost.
+    look = { ...read(), ...change };
+    localStorage.setItem(KEY, JSON.stringify(look));
+    document.dispatchEvent(new Event(CHANGED));
+    return;
+  }
   look = { ...look, ...change };
-  if (Platform.OS === "web") localStorage.setItem(KEY, JSON.stringify(look));
   for (const listener of listeners) listener();
 }
 
 export function followLook(listener: () => void): () => void {
+  if (Platform.OS === "web") {
+    const reread = () => {
+      look = read();
+      listener();
+    };
+    document.addEventListener(CHANGED, reread);
+    return () => document.removeEventListener(CHANGED, reread);
+  }
   listeners.add(listener);
   return () => listeners.delete(listener);
 }

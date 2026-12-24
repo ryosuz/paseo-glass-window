@@ -7,17 +7,16 @@ import { levelTitlebar } from "./titlebar";
 type StyleElement = { id: string; textContent: string | null; remove(): void };
 declare const document: {
   createElement(tag: "style"): StyleElement;
-  getElementById(id: string): StyleElement | null;
   head: { appendChild(node: StyleElement): void };
 };
 
+/** Not one of its own: the Glass sidebar plugin looks for it. */
 const STYLE_ID = "glass-window";
 
-/** Puts the look on the page and keeps it there as it changes; answers what takes it away. Web only. */
+/** Puts the look on the page and keeps it there as it changes; answers what takes it away. Web only. Each connected
+ * host's copy keeps a style of its own, so that one going leaves the others'. */
 export function installGlass(): () => void {
   if (Platform.OS !== "web" || typeof document === "undefined") return () => {};
-  // Another connected host's copy, or one a reload left.
-  document.getElementById(STYLE_ID)?.remove();
   const style = document.createElement("style");
   style.id = STYLE_ID;
   document.head.appendChild(style);
