@@ -34,9 +34,7 @@ Requires Paseo 0.22.2 or later. It works in the desktop app and in the browser, 
 | Page color strength | Subtle, Medium, Strong |
 | Sidebar color strength | Subtle, Medium, Strong |
 
-| Light | Dark |
-|---|---|
-| ![The settings in the light theme](assets/settings-light.png) | ![The settings in the dark theme](assets/settings-dark.png) |
+<img src="assets/settings.png" alt="The settings screen" width="640">
 
 The settings are in English or Japanese, following the app's language, and are saved on each device.
 
