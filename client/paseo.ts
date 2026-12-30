@@ -1,4 +1,4 @@
-// Where the parts of Paseo's page are (0.22.2): every selector the look relies on. After a Paseo update that breaks
+// Where the parts of Paseo's page are (0.22.2 and 0.23.0): every selector the look relies on. After a Paseo update that breaks
 // the look, this is the file to check.
 
 const id = (name: string) => `[data-testid="${name}"]`;
@@ -9,11 +9,13 @@ const WRAPPER = 'div[style*="contents"]';
 // The left sidebar
 
 export const SIDEBAR_HANDLE = id("left-sidebar-resize-handle");
-/** Its surface has no name: it is what holds the resize handle, in a wrapper or not. The settings' list stands in its
- * place. Under #root, so that these rules win over the Glass sidebar plugin's where both are on. */
+/** In 0.22 the sidebar holds the handle. In 0.23 the dock holds both, with a divider between them. */
+const DOCK = `:is(div:has(> ${SIDEBAR_HANDLE}):not([style*="contents"]), div:has(> ${WRAPPER} > ${SIDEBAR_HANDLE}))`;
+const DIVIDER = id("dock-divider-right");
+/** Under #root so these rules win over the Glass sidebar plugin's where both are on. */
 export const SIDEBAR = `:is(${[
-  `#root div:has(> ${SIDEBAR_HANDLE}):not([style*="contents"])`,
-  `#root div:has(> ${WRAPPER} > ${SIDEBAR_HANDLE})`,
+  `#root ${DOCK}:not(:has(> ${DIVIDER}))`,
+  `#root ${DOCK} > div:has(+ ${DIVIDER})`,
   `#root ${id("settings-sidebar")}`,
 ].join(", ")})`;
 /** The desktop app's button for the sidebar, over the sidebar's head and beside the window's own buttons. */
